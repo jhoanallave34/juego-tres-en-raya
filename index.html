@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🔥 3 EN RAYA EN LA NUBE</title>
+<!-- Fuentes: Gótica para título, Poppins para texto -->
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Reset */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 25px 30px 40px;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    color: #4a148c;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+  }
+  h1 {
+    font-family: 'UnifrakturCook', cursive;
+    font-weight: 700;
+    font-size: 3.6rem;
+    text-transform: uppercase;
+    color: #ad1457;
+    letter-spacing: 0.15em;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow:
+      0 3px 9px rgba(173,20,87,0.45),
+      0 0 14px rgba(244,143,177,0.85);
+    user-select: none;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1.1fr;
+    gap: 30px 50px;
+    width: 95vw;
+    max-width: 1200px;
+    flex-grow: 1;
+    min-height: 540px;
+  }
+  section {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    padding: 28px 30px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 480px;
+  }
+  section h2 {
+    font-weight: 600;
+    font-size: 1.6rem;
+    color: #880e4f;
+    text-align: center;
+    margin-bottom: 24px;
+    user-select: none;
+  }
+  /* Input styles */
+  input[type="email"],
+  input[type="password"],
+  input[type="text"],
+  input[readonly] {
+    font-size: 1rem;
+    padding: 13px 16px;
+    border: 1.8px solid #e1bee7;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    outline-offset: 2px;
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    color: #4a148c;
+    background: #fff;
+  }
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="text"]:focus {
+    border-color: #d81b60;
+    box-shadow: 0 0 14px #f48fb1cc;
+  }
+  input[readonly] {
+    background: #f8f8f8;
+    cursor: pointer;
+    font-weight: 600;
+    color: #6a1b9a;
+    text-align: center;
+    user-select: none;
+  }
+  /* Botones */
+  button {
+    background: #ec407a;
+    border: none;
+    border-radius: 18px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 13px 26px;
+    color: #fff;
+    cursor: pointer;
+    margin: 8px 10px;
+    transition: background-color 0.25s ease, transform 0.15s ease;
+    box-shadow: 0 5px 14px rgba(236,64,122,0.38);
+    font-family: 'Poppins', sans-serif;
+    user-select: none;
+    display: inline-block;
+  }
+  button:hover {
+    background: #d81b60;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(216,27,96,0.7);
+  }
+  .btn-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  /* Mensaje */
+  #mensaje {
+    font-weight: 600;
+    color: #6a1b9a;
+    text-align: center;
+    margin-top: 12px;
+    min-height: 24px;
+    user-select: none;
+  }
+  /* Info partida */
+  #infoPartida {
+    background: #fce4ec;
+    border: 2px solid #f8bbd0;
+    border-radius: 16px;
+    padding: 20px 26px;
+    flex-grow: 1;
+    display: none;
+    user-select: none;
+    overflow-y: auto;
+  }
+  #infoPartida h3 {
+    margin: 0 0 22px;
+    font-weight: 700;
+    color: #ad1457;
+    text-align: center;
+    user-select: none;
+  }
+  #infoPartida p,
+  #infoPartida ul {
+    font-size: 1rem;
+    color: #6a1b9a;
+    margin: 10px 0;
+  }
+  #infoPartida ul {
+    padding-left: 24px;
+  }
+  #infoPartida ul li {
+    margin: 6px 0;
+  }
+  /* Ocultar ganador en la sección partidas */
+  #pganador {
+    display: none;
+  }
+  /* Tablero */
+  #tablero {
+    display: grid;
+    grid-template-columns: repeat(3, 110px);
+    grid-template-rows: repeat(3, 110px);
+    gap: 12px;
+    justify-content: center;
+    margin: 0 auto 12px;
+    user-select: none;
+  }
+  .celda {
+    background: #f8bbd0;
+    border-radius: 20px;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #6a1b9a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.15s ease;
+    box-shadow: inset 0 0 9px #f48fb180;
+    user-select: none;
+    width: 110px;
+    height: 110px;
+  }
+  .celda:hover {
+    background: #f48fb1;
+    box-shadow: inset 0 0 20px #f48fb1cc;
+    transform: translateY(-5px);
+  }
+  .celda.x {
+    color: #d32f2f;
+    text-shadow: 0 0 8px #f44336cc;
+  }
+  .celda.o {
+    color: #1976d2;
+    text-shadow: 0 0 10px #64b5f6cc;
+  }
+  /* Ganador visible debajo del tablero */
+  #pganadorDisplay {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #ad1457;
+    margin-bottom: 18px;
+    user-select: none;
+    min-height: 32px;
+  }
+  /* Botón volver a jugar directamente debajo del tablero */
+  #btnReiniciar {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto 10px;
+    border-radius: 24px;
+  }
+  /* Responsive */
+  @media (max-width: 1020px) {
+    main {
+      grid-template-columns: 1fr; /* apila todas las secciones */
+      gap: 20px 0;
+      max-width: 360px;
+    }
+    section:nth-child(3) {
+      display: block; /* mostrar sección de partidas */
+    }
+    #btnReiniciar {
+      max-width: 100%;
+    }
+  }
+  @media (max-width: 600px) {
+    main {
+      grid-template-columns: 1fr;
+      max-width: 360px;
+    }
+    #tablero {
+      grid-template-columns: repeat(3, 78px);
+      grid-template-rows: repeat(3, 78px);
+      gap: 9px;
+    }
+    .celda {
+      font-size: 2.2rem;
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+    }
+    section {
+      min-height: auto;
+      padding: 20px 22px;
+      margin-bottom: 30px;
+    }
+    #btnReiniciar {
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+  <h1>🔥 3 EN RAYA EN LA NUBE</h1>
+  <main>
+    <!-- Izquierda: Autenticación -->
+    <section aria-label="Autenticación de usuario">
+      <h2>Autenticación</h2>
+      <input type="email" id="email" placeholder="Correo" autocomplete="username" />
+      <input type="password" id="password" placeholder="Contraseña" autocomplete="current-password" />
+      <div class="btn-container">
+        <button id="btnRegister" type="button" title="Registrar nuevo usuario">Registrar</button>
+        <button id="btnLogin" type="button" title="Iniciar sesión">Iniciar Sesión</button>
+        <button id="btnLogout" type="button" title="Cerrar sesión">Cerrar Sesión</button>
+      </div>
+      <p id="mensaje" aria-live="polite" role="alert"></p>
+    </section>
+    <!-- Centro: Tablero, Ganador y Botón Volver a Jugar -->
+    <section aria-label="Tablero de juego 3 en raya" style="justify-content: flex-start;">
+      <h2>Tablero</h2>
+      <div id="tablero" role="grid" aria-label="Tablero de 3 en raya">
+        <div class="celda" data-pos="0" role="gridcell" tabindex="0" aria-label="Celda 1"></div>
+        <div class="celda" data-pos="1" role="gridcell" tabindex="0" aria-label="Celda 2"></div>
+        <div class="celda" data-pos="2" role="gridcell" tabindex="0" aria-label="Celda 3"></div>
+        <div class="celda" data-pos="3" role="gridcell" tabindex="0" aria-label="Celda 4"></div>
+        <div class="celda" data-pos="4" role="gridcell" tabindex="0" aria-label="Celda 5"></div>
+        <div class="celda" data-pos="5" role="gridcell" tabindex="0" aria-label="Celda 6"></div>
+        <div class="celda" data-pos="6" role="gridcell" tabindex="0" aria-label="Celda 7"></div>
+        <div class="celda" data-pos="7" role="gridcell" tabindex="0" aria-label="Celda 8"></div>
+        <div class="celda" data-pos="8" role="gridcell" tabindex="0" aria-label="Celda 9"></div>
+      </div>
+      <p id="pganadorDisplay">—</p>
+      <button id="btnReiniciar" type="button" title="Volver a jugar">🔄 Volver a jugar</button>
+    </section>
+    <!-- Derecha: Partidas -->
+    <section aria-label="Gestión de partidas">
+      <h2>Partidas</h2>
+      <div class="btn-container" style="justify-content:center; margin-bottom: 12px;">
+        <button id="btnCrearPartida" type="button" title="Crear una partida y ser jugador X">➕ Crear partida (serás X)</button>
+      </div>
+      <input type="text" id="codigoPartida" placeholder="ID de partida para unirse" autocomplete="off" aria-label="ID de partida para unirse" />
+      <div class="btn-container" style="justify-content:center; margin-bottom: 20px;">
+        <button id="btnUnirsePartida" type="button" title="Unirse como jugador O">🔗 Unirse como O</button>
+      </div>
+      <div id="infoPartida" aria-live="polite">
+        <h3>📌 Partida actual</h3>
+        <p><b>ID:</b> 
+          <input id="pid" readonly aria-label="ID de la partida actual" />
+          <button id="btnCopiar" type="button" title="Copiar ID al portapapeles">📋 Copiar</button>
+        </p>
+        <p><b>Estado:</b> <span id="pestado">—</span></p>
+        <p><b>Turno:</b> <span id="pturno">—</span></p>
+        <p><b>Jugadores:</b></p>
+        <ul>
+          <li>X: <span id="px">libre</span></li>
+          <li>O: <span id="po">libre</span></li>
+        </ul>
+        <p><b>Ganador:</b> <span id="pganador">—</span></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="index.js"></script>
+</body>
+</html>
